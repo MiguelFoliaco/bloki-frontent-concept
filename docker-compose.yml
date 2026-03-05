@@ -1,0 +1,10 @@
+services:
+  frontend:
+    build: .
+    container_name: bloki-multitenant
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_BACKEND_URL=http://backend:3001
+      - VITE_ANY_KEY=any_value
+    restart: unless-stopped
